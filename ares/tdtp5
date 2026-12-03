@@ -1,0 +1,55 @@
+i
+1.1
+1) Congestion:
+    - phénomène de la couche réseau
+    - indicateur indirect de congestion:
+        -> non réception d'ack pendant un délai
+            -> perte ou transport très long
+
+2)  - surcharge des files d'attente d'un routeur
+        -> segment en trop: ignoré, non traité
+    - perte explicite venant d'un élément de réseau
+
+3) Perte de segement possible lorsque liaison non fiable
+    - cable défaillant
+    - medium sans fil (affaiblissement du signal...)
+   Erreur transitoire de routage
+
+4) Principe de bout en bout 
+    - L'intelligence est pousée aux bords du réseau
+        -> permet d'avoir un réseau coeur "simple"
+    - Signalisation de congestion de bout en bout
+
+1.2
+1) sstresh: slow start treshold
+   cwnd: congestion window
+    - Après émission, cwnd pass à 6500 et sstresh ne change pas
+Dans la première salve de RTT: 12 segments envoyés et acquittés: 
+12*500 = 6000 octets
+Donc à la deuxième salve de RTT on envoie un segment de plus: 12*500+500
+"Nom du changement": additive increase
+
+2)  - sstresh -> cwd/2 
+    - cwnd -> 500 octets (la taille du segment (MSS))
+                ^nombre d'octets non acquités (par hypothèse dans la question)
+"Nom du changement": Multiplicative Decrease (sstresh -> 0?5 cwnd)
+
+3) Nom de l'algo: "congestion avoidance"
+
+    - Principe: AI MD
+    - Intérêts:
+        -> AI: augmentation prudente: trouver la limite sans créer de congestion
+        -> MD: decrease rapide, en cas de congestion pour alléger le réseau
+
+4) À la première période RTT
+    - Émission d'un segment: 500 octets envoyés
+    - A la réception de l'ACK:
+        -> cwnd = 500+500 (ceux acquittés)
+
+En général, cwnd augmente pour chaque ACK reçu
+    -> cwnd = cwnd + octets reçus et acquittés
+        - double pour chaque période RTT jusqu'à atteindre sstresh
+        - mode collision avoidance
+
+5) slow start
+4) 
