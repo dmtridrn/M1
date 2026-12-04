@@ -46,10 +46,18 @@ Donc à la deuxième salve de RTT on envoie un segment de plus: 12*500+500
     - A la réception de l'ACK:
         -> cwnd = 500+500 (ceux acquittés)
 
-En général, cwnd augmente pour chaque ACK reçu
-    -> cwnd = cwnd + octets reçus et acquittés
-        - double pour chaque période RTT jusqu'à atteindre sstresh
-        - mode collision avoidance
+    En général, cwnd augmente pour chaque ACK reçu
+        -> cwnd = cwnd + octets reçus et acquittés
+            - double pour chaque période RTT jusqu'à atteindre sstresh
+            - mode collision avoidance
 
 5) slow start
-4) 
+    - on commence avec un débit faible 
+
+
+1.3
+1) image
+![ici](image.png)
+Comportement périodique: segment supprimé dès que cwnd = W 
+
+
