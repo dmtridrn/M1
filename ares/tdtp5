@@ -61,3 +61,8 @@ Donc à la deuxième salve de RTT on envoie un segment de plus: 12*500+500
 Comportement périodique: segment supprimé dès que cwnd = W 
 
 
+
+3.2
+
+1) 485ms (wireshark affiche la moitié car il capte le signal au milieu du bridge)
+2) 
