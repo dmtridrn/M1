@@ -1,0 +1,14 @@
+1) 3 commu, 3 hotes, 1 controleur, 5 liens
+
+2) 
+h1      h2      h3
+|        l      l
+|        l      l
+s1------s2------s3
+
+3) 
+    - @IP des hosts
+    - noms des interfaces des hosts et commutateurs
+    - @IP du contrôleur
+
+4) 

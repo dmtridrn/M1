@@ -10,3 +10,4 @@ int main() {
     h(a);
     std::cout << a << '\n';
 }
+
